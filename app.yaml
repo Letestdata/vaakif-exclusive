@@ -1,0 +1,23 @@
+# Google Cloud App Engine configuration
+# Deploy with: gcloud app deploy
+
+runtime: nodejs18
+
+instance_class: F1
+
+handlers:
+  # Serve static files
+  - url: /static
+    static_dir: build/static
+
+  - url: /(.*\.(json|ico|js|css|png|jpg|jpeg|gif|svg|woff|woff2|ttf|eot))$
+    static_files: build/\1
+    upload: build/.*\.(json|ico|js|css|png|jpg|jpeg|gif|svg|woff|woff2|ttf|eot)$
+
+  # All other routes serve index.html (React SPA)
+  - url: /.*
+    static_files: build/index.html
+    upload: build/index.html
+
+env_variables:
+  NODE_ENV: "production"
